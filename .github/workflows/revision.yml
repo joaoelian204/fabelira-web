@@ -1,0 +1,55 @@
+# ¿La página está bien? Se construye y se prueba en un navegador real. Nada entra a main si esto falla.
+name: Revisión
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: revision-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pagina:
+    name: Página
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+        env: { SITIO: "https://fabelira.pages.dev" }
+      - run: npx playwright install --with-deps --only-shell chromium webkit
+      - name: Pantallas, modos, descargas, audio y accesibilidad
+        run: npm test
+
+  mensajes:
+    name: Mensajes de commit
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - run: bash herramientas/commits.sh "$DESDE..$HASTA"
+        env:
+          DESDE: ${{ github.event.pull_request.base.sha }}
+          HASTA: ${{ github.event.pull_request.head.sha }}
+
+  repositorio:
+    name: Automatizaciones y guiones
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with: { enable-cache: false }
+      - run: uvx --from actionlint-py==1.7.12.25 actionlint
+      - run: uvx zizmor==1.33.1 --offline .github
+      - run: uvx --from shellcheck-py==0.12.0.1 shellcheck herramientas/*.sh
+      - run: uvx ruff==0.17.8 check herramientas && uvx ruff==0.17.8 format --check --line-length 200 herramientas

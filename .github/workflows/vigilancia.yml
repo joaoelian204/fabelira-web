@@ -1,0 +1,28 @@
+# Cada lunes mira la página publicada: que abra, que esté protegida y que los botones descarguen Fabelira.
+name: Vigilancia
+on:
+  schedule:
+    - cron: "57 7 * * 1"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  publicada:
+    name: Página publicada
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      SITIO: https://fabelira.pages.dev
+      DESCARGA: https://github.com/joaoelian204/fabelira/releases/latest/download
+    steps:
+      - name: Abre y lleva sus protecciones
+        run: |
+          curl -fsS --retry 3 -D cabeceras.txt -o pagina.html "$SITIO/"
+          grep -qi '^content-security-policy:' cabeceras.txt
+          grep -q 'Fabelira lo cuenta' pagina.html
+          curl -fsS --retry 3 -o /dev/null "$SITIO/sitemap.xml"
+      - name: Los botones descargan
+        run: |
+          for archivo in Fabelira-x86_64.AppImage Fabelira-x86_64.exe; do
+            curl -fsSIL --retry 3 -o /dev/null "$DESCARGA/$archivo"
+            echo "$archivo se puede descargar" >>"$GITHUB_STEP_SUMMARY"
+          done

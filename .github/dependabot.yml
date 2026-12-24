@@ -1,0 +1,18 @@
+# Propone cambios cuando sale una versión nueva de una biblioteca. Pasan por las mismas revisiones que todo lo demás.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+    commit-message: { prefix: deps }
+    cooldown: { default-days: 7 }
+    ignore: # las versiones mayores de estas dos se suben a mano, cuando las admitan Astro y el Node con que se publica
+      - { dependency-name: typescript, update-types: ["version-update:semver-major"] }
+      - { dependency-name: "@types/node", update-types: ["version-update:semver-major"] }
+    groups: { pagina: { patterns: ["*"], update-types: [minor, patch] } }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    commit-message: { prefix: deps }
+    cooldown: { default-days: 7 }
+    groups: { automatizaciones: { patterns: ["*"] } }

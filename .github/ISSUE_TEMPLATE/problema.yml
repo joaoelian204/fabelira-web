@@ -1,0 +1,12 @@
+name: Algo de la página no funciona
+description: Si el fallo es de la aplicación, cuéntalo en el repositorio de Fabelira
+labels: [bug]
+body:
+  - type: textarea
+    id: que
+    attributes: { label: ¿Qué pasó y qué esperabas? }
+    validations: { required: true }
+  - type: input
+    id: equipo
+    attributes: { label: Equipo y navegador, placeholder: Android con Chrome / Windows 11 con Firefox }
+    validations: { required: true }
