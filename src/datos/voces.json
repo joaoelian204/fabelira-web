@@ -1,0 +1,114 @@
+[
+ {
+  "id": "bruno",
+  "nombre": "Bruno",
+  "estilo": "Terror",
+  "detalle": "Grave y tenebroso",
+  "tono": "#c9a3f5"
+ },
+ {
+  "id": "ulises",
+  "nombre": "Ulises",
+  "estilo": "Terror",
+  "detalle": "Susurro inquietante",
+  "tono": "#c9a3f5"
+ },
+ {
+  "id": "noa",
+  "nombre": "Noa",
+  "estilo": "Terror",
+  "detalle": "Suave y escalofriante",
+  "tono": "#c9a3f5"
+ },
+ {
+  "id": "abril",
+  "nombre": "Abril",
+  "estilo": "Terror",
+  "detalle": "Asustada, muy real",
+  "tono": "#c9a3f5"
+ },
+ {
+  "id": "damian",
+  "nombre": "Damián",
+  "estilo": "Historias",
+  "detalle": "Narrador de documental",
+  "tono": "#ffd479"
+ },
+ {
+  "id": "renata",
+  "nombre": "Renata",
+  "estilo": "Historias",
+  "detalle": "Narradora envolvente",
+  "tono": "#ffd479"
+ },
+ {
+  "id": "leo",
+  "nombre": "Leo",
+  "estilo": "TikTok",
+  "detalle": "Joven y con mucha energía",
+  "tono": "#ff9ecb"
+ },
+ {
+  "id": "thiago",
+  "nombre": "Thiago",
+  "estilo": "TikTok",
+  "detalle": "Relajado y con humor",
+  "tono": "#ff9ecb"
+ },
+ {
+  "id": "mia",
+  "nombre": "Mía",
+  "estilo": "TikTok",
+  "detalle": "Juvenil y muy alegre",
+  "tono": "#ff9ecb"
+ },
+ {
+  "id": "zoe",
+  "nombre": "Zoe",
+  "estilo": "TikTok",
+  "detalle": "Pícara, de chisme",
+  "tono": "#ff9ecb"
+ },
+ {
+  "id": "marco",
+  "nombre": "Marco",
+  "estilo": "Tutorial",
+  "detalle": "Claro y amable",
+  "tono": "#8fd3ff"
+ },
+ {
+  "id": "sara",
+  "nombre": "Sara",
+  "estilo": "Tutorial",
+  "detalle": "Cercana y clara",
+  "tono": "#8fd3ff"
+ },
+ {
+  "id": "gael",
+  "nombre": "Gael",
+  "estilo": "Emotivo",
+  "detalle": "Cálido y profundo",
+  "tono": "#ffb59e"
+ },
+ {
+  "id": "emma",
+  "nombre": "Emma",
+  "estilo": "Emotivo",
+  "detalle": "Dulce y conmovedora",
+  "tono": "#ffb59e"
+ },
+ {
+  "id": "victor",
+  "nombre": "Víctor",
+  "estilo": "Épico",
+  "detalle": "Potente, de tráiler",
+  "tono": "#a5e39a"
+ },
+ {
+  "id": "kira",
+  "nombre": "Kira",
+  "estilo": "Épico",
+  "detalle": "Firme e intensa",
+  "tono": "#a5e39a"
+ }
+]

@@ -1,0 +1,9 @@
+---
+// Boton de escuchar y parar: el mismo en toda la pagina.
+interface Props { clave: string; texto: string }
+const { clave, texto } = Astro.props;
+---
+<button class="oir" data-oir={clave} data-texto={texto}>
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="ve" d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10-6.8c.6-.4.6-1.2 0-1.6l-10-6.8c-.7-.5-1.6 0-1.6.8Z" /><path class="para" d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg>
+  <span>{texto}</span>
+</button>

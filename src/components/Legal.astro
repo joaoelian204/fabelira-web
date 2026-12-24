@@ -1,0 +1,66 @@
+---
+import Palabras from "./Palabras.astro";
+import { REPO } from "../datos/enlaces";
+const camino = [
+  { donde: "Tu computadora", que: "Escribes el guion y eliges las voces" },
+  { donde: "Tu Google Colab", que: "Crea los audios y se apaga" },
+  { donde: "Tu Google Drive", que: "Guarda los audios en tu carpeta" },
+];
+---
+<section class="tramo campo legal" id="legal" aria-labelledby="t-legal">
+  <div class="cabeza">
+    <h2 id="t-legal" class="palabras" data-entra><Palabras texto="Todo pasa en tu propia cuenta" /></h2>
+    <p class="entrada">Fabelira no usa cuentas compartidas ni la del desarrollador. Cada persona entra con la suya y da su permiso en la página de Google. La contraseña nunca pasa por la aplicación.</p>
+  </div>
+  <ol data-entra>
+    {camino.map((c, i) => <li style={`--i:${i}`}><b>{c.donde}</b><span>{c.que}</span></li>)}
+  </ol>
+  <div class="textos">
+    <div>
+      <h3>Lo que autorizas</h3>
+      <p>Usar Colab, guardar en Drive y buscar tu proyecto de Google Cloud, que hace falta para guardar. En Drive, Fabelira solo ve los archivos que él mismo crea. Puedes retirar el permiso cuando quieras en <a href="https://myaccount.google.com/connections">tu cuenta de Google</a>.</p>
+    </div>
+    <div>
+      <h3>Las reglas de Google</h3>
+      <p>Colab tiene un plan gratuito con sus propios límites. Da prioridad a quienes programan en sus cuadernos y puede cerrar una sesión sin avisar. También prohíbe los <i lang="en">deepfakes</i> y usar varias cuentas para saltarse los límites. Al usar Fabelira aceptas cumplir <a href="https://research.google.com/colaboratory/intl/es/faq.html">las reglas de Colab</a>.</p>
+    </div>
+    <div>
+      <h3>Quién responde por el uso</h3>
+      <p>Tú respondes por los textos que escribes y por los audios que creas y publicas. En la medida en que la ley lo permita, ni Fabelira ni su desarrollador se hacen responsables de lo que hagan los usuarios. Está todo en <a href={`${REPO}/blob/main/TERMINOS.md`}>los términos</a>.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .legal { background: var(--fondo-alto); }
+  .cabeza { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: end; }
+  h2 { font-size: clamp(2.1rem, 4.4vw, 4rem); }
+  ol { display: grid; grid-template-columns: repeat(3, 1fr); margin-block: clamp(2.5rem, 5vw, 4rem); }
+  /* El recorrido del guion: un hilo de voz que va de un sitio al siguiente. */
+  li { position: relative; display: grid; align-content: start; gap: 0.2rem; padding: 2.25rem 1.5rem 0 0; }
+  li::before { content: ""; position: absolute; top: 0; left: 0; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--dorado); }
+  li:not(:last-child)::after { content: ""; position: absolute; top: 0.45rem; left: 1.9rem; right: 0.8rem; height: 0.2rem; background: radial-gradient(circle, var(--dorado) 0.1rem, transparent 0.11rem) 0 50% / 0.8rem 0.2rem; }
+  li b { font-family: Archivo, sans-serif; font-weight: 750; font-size: clamp(1.25rem, 1.9vw, 1.8rem); font-stretch: 108%; letter-spacing: -0.02em; line-height: 1.2; }
+  li span { color: var(--suave); }
+  .textos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(1.5rem, 4vw, 4rem); border-top: 1px solid var(--linea); padding-top: clamp(1.75rem, 3vw, 2.5rem); }
+  h3 { font: 700 1.0625rem/1.5 Manrope, sans-serif; letter-spacing: 0; margin-bottom: 0.4rem; }
+  .textos p { color: var(--suave); font-size: 1rem; max-width: 30rem; }
+  .textos a { color: var(--texto); }
+  @media (prefers-reduced-motion: no-preference) {
+    li::after { animation: viaja 1.4s linear infinite; animation-play-state: paused; }
+    .legal[data-cerca] li::after { animation-play-state: running; }
+    li::before, li b, li span { transition: opacity 0.45s, scale 0.6s var(--salida); transition-delay: calc(var(--i) * 260ms); }
+    ol[data-entra="abajo"] li::before { scale: 0; }
+    ol[data-entra="abajo"] :is(b, span) { opacity: 0; }
+    @keyframes viaja { to { background-position-x: 0.8rem; } }
+  }
+  @media (max-width: 60rem) { .cabeza { grid-template-columns: 1fr; } }
+  @media (max-width: 46rem) {
+    ol, .textos { grid-template-columns: 1fr; }
+    li { padding: 0 0 2rem 2.25rem; }
+    li:last-child { padding-bottom: 0; }
+    li::before { top: 0.35rem; }
+    li:not(:last-child)::after { top: 1.9rem; bottom: 0; left: 0.45rem; right: auto; width: 0.2rem; height: auto; background: radial-gradient(circle, var(--dorado) 0.1rem, transparent 0.11rem) 50% 0 / 0.2rem 0.8rem; animation-name: baja; }
+    @keyframes baja { to { background-position-y: 0.8rem; } }
+  }
+</style>

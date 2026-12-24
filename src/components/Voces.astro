@@ -1,0 +1,63 @@
+---
+import Oir from "./Oir.astro";
+import Palabras from "./Palabras.astro";
+import voces from "../datos/voces.json";
+// primero los estilos con cuatro voces; los de dos comparten linea
+const cuantas = (e: string) => voces.filter((v) => v.estilo === e).length;
+const estilos = [...new Set(voces.map((v) => v.estilo))].sort((a, b) => cuantas(b) - cuantas(a));
+---
+<section class="tramo" id="voces" aria-labelledby="t-voces">
+  <div class="cabeza">
+    <h2 id="t-voces" class="palabras" data-entra><Palabras texto="16 voces en español para elegir" /></h2>
+    <p class="entrada">Toca un nombre y escúchalo. Son voces inventadas: ninguna copia a una persona real.</p>
+    <Oir clave="voces" texto="Escuchar todas" />
+  </div>
+  <div class="elenco">
+    {estilos.map((e) => {
+      const suyas = voces.filter((v) => v.estilo === e);
+      return (
+        <div class:list={["fila", { ancha: suyas.length > 2 }]} data-entra style={`--tono:${suyas[0].tono}`}>
+          <h3>{e}</h3>
+          <ul>
+            {suyas.map((v, i) => (
+              <li style={`--i:${i}`}><button data-voz={v.id} aria-pressed="false"><span class="nombre">{v.nombre}</span><span class="detalle">{v.detalle}</span></button></li>
+            ))}
+          </ul>
+        </div>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  .cabeza { display: grid; gap: 1.5rem; margin-bottom: clamp(2.5rem, 6vw, 5rem); }
+  h2 { max-width: 13em; }
+  .elenco { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 4vw, 3.75rem) 1.5rem; }
+  .fila { --color: color-mix(in oklab, var(--tono) var(--pureza), #1b1f36); position: relative; padding-top: 1rem; }
+  .fila::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: var(--linea); transform-origin: left; }
+  @media (prefers-reduced-motion: no-preference) {
+    .fila::before { transition: scale 1s var(--salida); }
+    li { transition: opacity 0.5s, scale 0.8s var(--salida); transition-delay: calc(var(--i) * 70ms); transform-origin: left; }
+    h3 { transition: opacity 0.5s; }
+    .fila:is([data-entra="abajo"], [data-entra="arriba"]):not(:focus-within)::before { scale: 0 1; }
+    .fila[data-entra="arriba"]::before { transform-origin: right; }
+    .fila[data-entra="abajo"]:not(:focus-within) li { opacity: 0; scale: 0.55 1; }
+    .fila[data-entra="arriba"]:not(:focus-within) :is(li, h3) { opacity: 0.25; }
+    .fila[data-entra="abajo"]:not(:focus-within) h3 { opacity: 0; }
+  }
+  .ancha { grid-column: 1 / -1; }
+  h3 { font: 700 1.0625rem/1.5 Manrope, sans-serif; letter-spacing: 0; color: var(--color); margin-bottom: 0.6rem; }
+  ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1.5rem; }
+  .ancha ul { grid-template-columns: repeat(4, 1fr); }
+  button { text-align: left; width: 100%; padding: 0.35rem 0; }
+  .nombre { display: block; width: fit-content; font-family: Archivo, sans-serif; font-size: clamp(1.75rem, 3.7vw, 3.25rem); line-height: 1.15; letter-spacing: -0.025em;
+    /* La letra engorda y se ensancha con la fuerza real de la voz. */
+    font-weight: calc(640 + var(--n, 0.2) * 260); font-stretch: calc(97% + var(--n, 0.2) * 15%);
+    background: linear-gradient(var(--color), var(--color)) no-repeat 0 100% / calc(var(--va, 0) * 100%) 0.08em; transition: color 0.2s; }
+  button:not([aria-pressed="true"]) .nombre { transition: color 0.2s, font-weight 0.3s, font-stretch 0.45s var(--salida); }
+  button:not([aria-pressed="true"]):hover .nombre { font-stretch: 112%; }
+  .detalle { color: var(--suave); font-size: 0.95rem; }
+  button:hover .nombre, button[aria-pressed="true"] .nombre { color: var(--color); }
+  @media (max-width: 60rem) { .ancha ul { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 46rem) { .elenco { grid-template-columns: 1fr; } }
+</style>

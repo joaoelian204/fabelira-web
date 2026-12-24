@@ -1,0 +1,66 @@
+---
+import Oir from "./Oir.astro";
+import Palabras from "./Palabras.astro";
+import historias from "../datos/historias.json";
+const h = historias[0];
+const marcas = Array.from({ length: Math.floor(h.dura / 5) + 1 }, (_, i) => i * 5);
+const barra = (p: number, i: number) => {
+  const alto = Math.max(0.5, p * 78);
+  return `M${i * 4 + 2} ${50 - alto / 2}v${alto}`;
+};
+---
+<section class="campo editor" aria-labelledby="t-editor">
+  <div class="cabeza">
+    <h2 id="t-editor" class="palabras" data-entra><Palabras texto="El audio llega con sus subtítulos en su sitio" /></h2>
+    <div>
+      <p class="entrada">Cada audio viene recortado y con su archivo de subtítulos SRT, el que aceptan los editores de video. Los sueltas en la línea de tiempo y encajan.</p>
+      <p class="entrada">Si repites una frase con otro texto u otra emoción, los subtítulos se acomodan y el resto queda igual.</p>
+    </div>
+  </div>
+  <div class="ventana" data-ventana tabindex="0" role="group" aria-label="Línea de tiempo de «La foto» con su audio y sus subtítulos">
+    <div class="pista" data-pista data-entra data-dura={h.dura} style={`--dura:${h.dura}`}>
+      <div class="regla" aria-hidden="true">{marcas.map((m) => <span style={`--a:${m}`}>0:{String(m).padStart(2, "0")}</span>)}</div>
+      <ol class="subs">{h.subs.map((s, i) => <li style={`--i:${Math.min(i, 9)};--a:${s.a};--z:${s.z}`}><button data-frase={s.a} data-quien={s.quien}>{s.texto}</button></li>)}</ol>
+      <svg class="audio" viewBox={`0 0 ${h.picos.length * 4} 100`} preserveAspectRatio="none" aria-hidden="true"><path d={h.picos.map(barra).join("")} /></svg>
+      <i class="aguja" data-aguja></i>
+    </div>
+  </div>
+  <div class="pie">
+    <Oir clave="linea" texto="Escuchar" />
+    <p>Son los tiempos reales de «La foto». Toca una frase para oírla en su sitio.</p>
+  </div>
+</section>
+
+<style>
+  .editor { padding-block: var(--aire); background: var(--fondo-alto); }
+  .cabeza { padding-inline: var(--margen); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+  .cabeza div { display: grid; gap: 1rem; }
+  .ventana { position: relative; overflow-x: auto; scrollbar-width: thin; padding: 0 var(--margen) 1.5rem; }
+  .ventana:focus-visible { outline-offset: -3px; }
+  .pista { --s: clamp(4.5rem, 6.5vw, 7rem); position: relative; width: calc(var(--dura) * var(--s)); }
+  .regla { position: relative; height: 2.25rem; color: var(--suave); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  .regla span { position: absolute; left: calc(var(--a) * var(--s)); padding-left: 0.5rem; border-left: 1px solid var(--linea); height: 100%; }
+  .subs { position: relative; height: 5.6rem; }
+  .subs li { position: absolute; top: 0; bottom: 0; left: calc(var(--a) * var(--s)); width: calc((var(--z) - var(--a)) * var(--s) - 3px); }
+  .subs button { width: 100%; height: 100%; padding: 0.55rem 0.7rem; border-radius: 0.5rem; background: var(--ficha); color: var(--tinta); font-size: 0.92rem; font-weight: 600; line-height: 1.25; overflow: hidden; text-align: left; display: flex; align-items: flex-start; transition: opacity 0.3s; }
+  .pista:has([data-suena]) .subs button:not([data-suena]) { opacity: 0.55; }
+  .aguja { position: absolute; top: 1.6rem; bottom: 0; left: 0; width: 3px; border-radius: 3px; background: var(--texto); }
+  .aguja::before { content: ""; position: absolute; top: -0.35rem; left: 50%; width: 0.9rem; height: 0.9rem; translate: -50% 0; border-radius: 0.2rem 0.2rem 50% 50%; background: inherit; }
+  .subs button[data-quien="Carla"] { background: var(--coral); }
+  .subs button[data-quien="Andrés"] { background: var(--ambar); }
+  .audio { width: 100%; height: 7rem; margin-top: 0.5rem; background: var(--fondo); border-radius: 0.5rem; }
+  .audio path { stroke: var(--suave); stroke-width: max(4px, calc(var(--dura) * var(--s) / 240 * 0.45)); stroke-linecap: round; vector-effect: non-scaling-stroke; fill: none; }
+  .pie { padding: 0.75rem var(--margen) 0; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; color: var(--suave); font-size: 0.95rem; }
+  .pie p { flex: 1 1 16rem; }
+  /* Los subtitulos caen en su sitio y la onda se dibuja debajo. */
+  @media (prefers-reduced-motion: no-preference) {
+    .subs li { transition: translate 0.6s var(--salida), opacity 0.3s; transition-delay: calc(var(--i) * 65ms); }
+    .audio { transition: clip-path 1.3s var(--salida); clip-path: inset(0); }
+    .aguja { transition: opacity 0.4s 0.6s; }
+    :global(.ligero) .audio { transition: none; }
+    .pista:is([data-entra="abajo"], [data-entra="arriba"]):not(:focus-within) .subs li { translate: 0 -3.5rem; opacity: 0; transition-delay: 0s; }
+    .pista:is([data-entra="abajo"], [data-entra="arriba"]):not(:focus-within) .audio { clip-path: inset(0 100% 0 0); transition-duration: 0.4s; }
+    .pista:is([data-entra="abajo"], [data-entra="arriba"]) .aguja { opacity: 0; }
+  }
+  @media (max-width: 60rem) { .cabeza { grid-template-columns: 1fr; } }
+</style>

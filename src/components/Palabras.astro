@@ -1,0 +1,7 @@
+---
+// Parte un texto en palabras que entran una por una. Se lee igual con lector de pantalla y sin JavaScript.
+interface Props { texto: string; desde?: number }
+const { texto, desde = 0 } = Astro.props;
+const palabras = texto.split(" ");
+---
+{palabras.map((p, i) => <Fragment><span class="p" style={`--i:${i + desde}`}><span>{p}</span></span>{i < palabras.length - 1 ? " " : ""}</Fragment>)}

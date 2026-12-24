@@ -1,0 +1,8 @@
+[
+  ["¿Fabelira es gratis?", "Sí. Fabelira no cobra, no muestra publicidad y funciona con el plan gratuito de Google Colab. Google no garantiza que siempre haya máquinas libres: si no hay, Fabelira lo sigue intentando unos 5 minutos."],
+  ["¿Qué lo hace distinto de un programa de texto a voz?", "Un programa de texto a voz suele leer todo con una sola voz. Fabelira reparte el guion entre personajes, le da a cada frase su emoción y entrega el audio con subtítulos SRT."],
+  ["¿Qué necesito para usarlo?", "Una computadora de 64 bits con Windows o Linux, internet y una cuenta de Google. La primera vez puede pedirte que actives Google Drive en tu cuenta: abre la página por ti y no cuesta nada."],
+  ["¿Puedo usar los audios en videos con los que gano dinero?", "Sí, los términos permiten el uso comercial mientras cumplas la ley y las reglas de donde publiques. Algunas plataformas piden avisar cuando una voz se hizo con inteligencia artificial."],
+  ["¿Quién puede ver mis guiones?", "El guion solo va a tu propia cuenta de Google. Fabelira no tiene servidores y no registra cómo lo usas. En tu Drive solo ve los archivos que él mismo creó."],
+  ["¿Qué pasa si una voz se equivoca?", "Fabelira escucha cada toma y marca las frases dudosas para que las revises. Puedes repetir una sola sin crear todo otra vez."]
+]

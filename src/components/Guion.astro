@@ -1,0 +1,61 @@
+---
+import Palabras from "./Palabras.astro";
+const hoja = [
+  { texto: "De pronto, la luz se apagó. Arriba, alguien empezó a caminar." },
+  { quien: "Carla (miedo):", texto: "¿Hola? ¿Quién está ahí? Por favor, no me haga daño." },
+  { texto: "Los pasos bajaron la escalera, uno por uno, hasta detenerse detrás de ella." },
+  { quien: "Andrés (enojado):", texto: "¡Ocho años, Carla! ¡Ocho años esperando que abrieras esa puerta!" },
+];
+// Cada actor aparece cuando la lectura llega a su nombre: se cuentan las palabras que hay antes.
+const antes = hoja.map((_, i) => hoja.slice(0, i).reduce((n, l) => n + l.texto.split(" ").length + (l.quien ? 1 : 0), 0));
+const reparto = [
+  { nombre: "Narrador", voz: "Gael", como: "cálido y profundo", desde: 1 },
+  { nombre: "Carla", voz: "Emma", como: "dulce y conmovedora", desde: antes[1] },
+  { nombre: "Andrés", voz: "Damián", como: "narrador de documental", desde: antes[3] },
+];
+---
+<section class="tramo campo guion" aria-labelledby="t-guion">
+  <div class="cabeza">
+    <h2 id="t-guion" class="palabras" data-entra><Palabras texto="Escribe quién habla y Fabelira le busca una voz" /></h2>
+    <p>Pon el nombre y dos puntos. Fabelira reconoce a cada personaje, distingue si es mujer u hombre y le propone una voz distinta. Si otra te gusta más, la cambias.</p>
+  </div>
+  <div class="hoja" data-hoja>
+    {hoja.map((l) => <p>{l.quien && <Fragment><mark class="w">{l.quien}</mark>{" "}</Fragment>}{l.texto.split(" ").map((w, i) => <Fragment>{i ? " " : ""}<span class="w">{w}</span></Fragment>)}</p>)}
+  </div>
+  <dl>
+    {reparto.map((r) => <div data-aparece={r.desde}><dt>{r.nombre}</dt><dd><b><span>{r.voz}</span></b> {r.como}</dd></div>)}
+  </dl>
+</section>
+
+<style>
+  .guion { background: var(--ambar); color: var(--tinta); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2.5rem, 6vw, 6rem) clamp(2rem, 7vw, 8rem); }
+  .cabeza { display: grid; align-content: start; gap: 1.5rem; }
+  .cabeza p { max-width: 32rem; font-size: clamp(1.0625rem, 1.35vw, 1.25rem); font-weight: 500; }
+  h2 { font-size: clamp(2.25rem, 4.6vw, 4.25rem); }
+  .hoja { font-size: clamp(1.3rem, 2.15vw, 2rem); line-height: 1.45; font-weight: 500; display: grid; gap: 1.1em; align-content: start; }
+  mark { color: inherit; font-weight: 800; padding: 0.05em 0.25em; margin-left: -0.25em; border-radius: 0.25em; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+    background: linear-gradient(var(--coral), var(--coral)) no-repeat left / 100% 100%; }
+  dl { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--tinta); }
+  dl div { padding: 1.25rem 1rem 0 0; }
+  dt { font-weight: 600; }
+  dd b { display: block; font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(1.75rem, 3.4vw, 3rem); line-height: 1.1; font-stretch: 112%; letter-spacing: -0.025em; }
+  dd b { overflow: clip; padding-block: 0.1em; margin-block: -0.1em; }
+  dd b span { display: block; }
+  /* El guion se va leyendo al bajar: se enciende cada palabra, se marca cada nombre y sale su actor. */
+  @media (prefers-reduced-motion: no-preference) {
+    .w { transition: opacity 0.35s; }
+    mark { transition: opacity 0.35s, background-size 0.6s var(--salida); }
+    dd b span { transition: translate 0.7s var(--salida); }
+    dt, dd { transition: opacity 0.5s; }
+    :global(.ligero) .w { transition: none; }
+    :global(.vivo) .w:not([data-dicha]) { opacity: 0.74; }
+    :global(.vivo) mark:not([data-dicha]) { background-size: 0 100%; }
+    :global(.vivo) [data-aparece]:not([data-visible]) b span { translate: 0 120%; }
+    :global(.vivo) [data-aparece]:not([data-visible]) :is(dt, dd) { opacity: 0.74; }
+  }
+  @media (max-width: 60rem) { .guion { grid-template-columns: 1fr; } }
+  @media (max-width: 34rem) {
+    dl { grid-template-columns: 1fr; }
+    dl div { display: grid; grid-template-columns: 7rem 1fr; align-items: baseline; padding: 0.85rem 0; border-bottom: 1px solid color-mix(in srgb, var(--tinta) 30%, transparent); }
+  }
+</style>

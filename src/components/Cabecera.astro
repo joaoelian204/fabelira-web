@@ -1,0 +1,57 @@
+---
+import { REPO } from "../datos/enlaces";
+const apartados = [
+  { nombre: "Voces", va: "#voces" },
+  { nombre: "Cómo funciona", va: "#aplicacion" },
+  { nombre: "Preguntas", va: "#preguntas" },
+  { nombre: "Términos", va: "#legal" },
+  { nombre: "Código", va: REPO },
+  { nombre: "Descargar", va: "#descargar" },
+];
+---
+<header id="inicio">
+  <nav aria-label="Principal">
+      <a class="marca" href="#inicio"><img src="./logo.svg" width="40" height="40" alt="" />Fabelira</a>
+      <ul class="fila">{apartados.map((a) => <li><a href={a.va}>{a.nombre}</a></li>)}</ul>
+      <button class="tema" data-tema-boton aria-label="Cambiar de modo claro a oscuro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><g class="sol"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" /></g><path class="luna" stroke-linejoin="round" d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2Z" /></svg>
+      </button>
+      <details class="menu" data-menu>
+        <summary aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="uno" d="M4 8.5h16" /><path class="dos" d="M4 15.5h16" /></svg></summary>
+        <ul>{apartados.map((a) => <li><a href={a.va}>{a.nombre}</a></li>)}</ul>
+      </details>
+    </nav>
+</header>
+
+<style>
+  header { position: relative; z-index: 6; padding-block: clamp(1rem, 2.5vh, 2rem) 0; min-height: var(--cabecera); }
+  nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-inline: var(--margen); }
+  .marca { display: flex; align-items: center; gap: 0.7rem; font-family: Archivo, sans-serif; font-weight: 600; font-size: 1.35rem; font-stretch: 125%; letter-spacing: -0.03em; text-decoration: none; }
+  .marca img { width: 2.5rem; height: 2.5rem; }
+  .tema { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; color: var(--suave); transition: color 0.2s, background 0.2s; }
+  .tema:hover { color: var(--texto); background: var(--fondo-alto); }
+  .tema svg { width: 1.4rem; overflow: visible; }
+  .sol, .luna { transform-origin: 50% 50%; transition: scale 0.45s var(--salida), rotate 0.6s var(--salida), opacity 0.2s; }
+  .luna, :global([data-tema="claro"]) .sol { scale: 0.3; rotate: -90deg; opacity: 0; }
+  :global([data-tema="claro"]) .luna { scale: 1; rotate: 0deg; opacity: 1; }
+  .fila { margin-left: auto; display: flex; gap: clamp(1rem, 2.2vw, 2.25rem); }
+  nav li a { display: block; padding: 0.7rem 0; text-decoration: none; color: var(--suave); font-weight: 600; font-size: 1rem; transition: color 0.2s; }
+  nav li a:hover { color: var(--texto); }
+  .menu { display: none; position: relative; }
+  summary { list-style: none; cursor: pointer; width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { background: var(--fondo-alto); }
+  summary svg { width: 1.6rem; }
+  summary path { transform-origin: 50% 50%; transition: translate 0.3s var(--salida), rotate 0.3s var(--salida); }
+  [open] .uno { translate: 0 3.5px; rotate: 45deg; }
+  [open] .dos { translate: 0 -3.5px; rotate: -45deg; }
+  .menu ul { position: absolute; z-index: 6; right: 0; top: calc(100% + 0.5rem); min-width: 14rem; padding: 0.6rem; border-radius: 1rem; background: var(--texto); box-shadow: 0 1.5rem 3rem -1rem var(--sombra); }
+  .menu li a { padding: 0.7rem 1rem; border-radius: 0.6rem; color: var(--fondo); font-size: 1.0625rem; }
+  .menu li a:hover { color: var(--tinta); background: var(--ambar); }
+  .menu li a:focus-visible { outline-color: currentColor; outline-offset: -3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu[open] ul { animation: abre-menu 0.35s var(--salida); transform-origin: 100% 0; }
+    @keyframes abre-menu { from { opacity: 0; scale: 0.92; } }
+  }
+  @media (max-width: 62rem) { .fila { display: none; } .menu { display: block; } .tema { margin-left: auto; } nav { gap: 0.35rem; } }
+</style>

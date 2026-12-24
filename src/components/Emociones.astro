@@ -1,0 +1,48 @@
+---
+import Oir from "./Oir.astro";
+import Palabras from "./Palabras.astro";
+import tonos from "../datos/tonos.json";
+const lista = Object.entries(tonos);
+---
+<section class="tramo campo emociones" data-emociones data-tono="miedo" aria-labelledby="t-emociones">
+  <div class="cabeza">
+    <h2 id="t-emociones" class="palabras" data-entra><Palabras texto="La misma voz ríe, llora, grita o tiembla" /></h2>
+    <p>Fabelira lee el guion entero antes de hablar y decide dónde alegrarse, entristecerse, enojarse o tener miedo. Si prefieres decidirlo tú, escríbelo junto al nombre.</p>
+  </div>
+  <div class="mandos">
+    <Oir clave="emociones" texto="Escuchar" />
+    <div role="group" aria-label="Emoción">
+      {lista.map(([t]) => <button data-emocion={t} aria-pressed={t === "miedo" ? "true" : "false"}>{t[0].toUpperCase() + t.slice(1)}</button>)}
+    </div>
+    <div role="group" aria-label="Voz" class="voz">
+      <button data-actor="emma" aria-pressed="true">Emma</button>
+      <button data-actor="damian" aria-pressed="false">Damián</button>
+    </div>
+  </div>
+  <blockquote>
+    {lista.map(([t, texto]) => <p class="dicho" data-tono={t} hidden={t !== "miedo"}>{texto.split(" ").map((w, i) => <Fragment>{i ? " " : ""}<span class="w" data-dicha>{w}</span></Fragment>)}</p>)}
+  </blockquote>
+</section>
+
+<style>
+  .emociones { --campo: #2d2350; --letra: var(--papel); background: var(--campo); color: var(--letra); position: relative; isolation: isolate; transition: color 0.35s; display: grid; gap: clamp(2rem, 5vw, 4rem); }
+  .emociones[data-tono="alegre"] { --campo: var(--ambar); --letra: var(--tinta); }
+  .emociones[data-tono="triste"] { --campo: #274a78; }
+  .emociones[data-tono="enojado"] { --campo: var(--coral); --letra: var(--tinta); }
+  .emociones :global(.mancha) { position: absolute; inset: 0; z-index: -2; }
+  .cabeza { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: end; }
+  .cabeza h2 { font-size: clamp(2.1rem, 4.7vw, 4.4rem); }
+  .cabeza p { font-size: clamp(1.0625rem, 1.35vw, 1.25rem); max-width: 36rem; }
+  blockquote { min-height: clamp(17rem, 25vw, 30rem); display: grid; align-items: start; font-size: clamp(1.8rem, 4.7vw, 5rem); }
+  .dicho[hidden] { display: none; }
+  .mandos, .mandos > div { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .mandos { gap: 1rem 2rem; }
+  .mandos .voz { margin-left: auto; }
+  @media (max-width: 60rem) { .mandos .voz { margin-left: 0; } }
+  .mandos > div button { min-height: 3rem; padding: 0.6rem 1.4rem; border-radius: 99rem; border: 2px solid currentColor; font-weight: 700; transition: background 0.2s, color 0.2s; }
+  .mandos > div button[aria-pressed="true"] { background: var(--letra); color: var(--campo); border-color: var(--letra); }
+  .mandos > div button:not([aria-pressed="true"]):hover { background: color-mix(in srgb, var(--letra) 16%, transparent); }
+  .emociones :focus-visible { outline-color: var(--letra); }
+  @media (max-width: 60rem) { .cabeza { grid-template-columns: 1fr; } }
+  @media (max-width: 34rem) { .mandos > div button { padding-inline: 0.85rem; font-size: 0.95rem; } .mandos > div { gap: 0.35rem; } }
+</style>

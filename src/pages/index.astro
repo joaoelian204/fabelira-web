@@ -1,0 +1,102 @@
+---
+import "../styles/base.css";
+import Cabecera from "../components/Cabecera.astro";
+import Portada from "../components/Portada.astro";
+import Guion from "../components/Guion.astro";
+import Voces from "../components/Voces.astro";
+import Emociones from "../components/Emociones.astro";
+import Aplicacion from "../components/Aplicacion.astro";
+import Editor from "../components/Editor.astro";
+import Descargar from "../components/Descargar.astro";
+import Preguntas from "../components/Preguntas.astro";
+import Legal from "../components/Legal.astro";
+import Pie from "../components/Pie.astro";
+import Subir from "../components/Subir.astro";
+import Mini from "../components/Mini.astro";
+import preguntas from "../datos/preguntas.json";
+import { AUTOR, DESCARGAS, REPO } from "../datos/enlaces";
+
+const titulo = "Fabelira: convierte tu guion en audio con voces en español";
+const resumen = "Programa gratis de texto a voz para Windows y Linux. Crea audios en español con 16 voces, una por personaje, con emociones y subtítulos SRT.";
+// Buscadores y redes piden direcciones completas: SITIO=https://mi-pagina.com npm run build
+const sitio = process.env.SITIO?.replace(/\/$/, "");
+const imagen = `${sitio ?? "."}/compartir.png`;
+
+const app = {
+  "@type": "SoftwareApplication",
+  name: "Fabelira",
+  description: resumen,
+  applicationCategory: "MultimediaApplication",
+  operatingSystem: "Windows 10, Windows 11, Linux",
+  inLanguage: "es",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  license: `${REPO}/blob/main/LICENSE`,
+  downloadUrl: Object.values(DESCARGAS).map((d) => d.url),
+  sameAs: REPO,
+  author: { "@type": "Person", name: AUTOR.nombre, url: AUTOR.github, ...(AUTOR.linkedin && { sameAs: AUTOR.linkedin }) },
+  featureList: ["16 voces en español", "Una voz para cada personaje", "Emociones: alegría, tristeza, enojo y miedo", "Subtítulos SRT sincronizados", "Repetir una sola frase"],
+  ...(sitio && { url: `${sitio}/`, image: imagen, screenshot: imagen }),
+};
+const faq = { "@type": "FAQPage", mainEntity: preguntas.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) };
+const datos = JSON.stringify({ "@context": "https://schema.org", "@graph": [app, faq] }).replace(/</g, "\\u003c");
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={resumen} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#171b30" />
+    {sitio && <link rel="canonical" href={`${sitio}/`} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Fabelira" />
+    <meta property="og:locale" content="es_LA" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={resumen} />
+    {sitio && <meta property="og:url" content={`${sitio}/`} />}
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Tú lo escribes. Fabelira lo cuenta. Debajo, la onda de un audio con tres voces." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./icono.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./logo-180.png" />
+    <script type="application/ld+json" is:inline set:html={datos} />
+    <script is:inline>
+      // Antes de pintar: el modo elegido o, si no hay, el de la computadora.
+      (() => {
+        let t;
+        try { t = localStorage.getItem("tema"); } catch {}
+        document.documentElement.dataset.tema = t || (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "oscuro");
+      })();
+      matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.add("vivo");
+      // Telefonos, tabletas y equipos modestos: mismas entradas, sin lo que obliga a redibujar toda la pantalla.
+      (matchMedia("(hover: none) and (pointer: coarse)").matches || navigator.hardwareConcurrency <= 2) && document.documentElement.classList.add("ligero");
+    </script>
+  </head>
+  <body>
+    <div class="textura" data-textura aria-hidden="true"></div>
+    <a class="saltar" href="#contenido">Ir al contenido</a>
+    <Cabecera />
+    <main id="contenido" tabindex="-1">
+      <Portada />
+      <Guion />
+      <Voces />
+      <Emociones />
+      <Aplicacion />
+      <Editor />
+      <Descargar />
+      <Preguntas />
+      <Legal />
+    </main>
+    <Pie />
+    <Subir />
+    <Mini />
+    <script>
+      import "../guiones/pagina";
+    </script>
+  </body>
+</html>

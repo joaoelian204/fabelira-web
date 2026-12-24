@@ -1,0 +1,54 @@
+---
+import linux from "../datos/linux.txt?raw";
+import { DESCARGAS, REPO } from "../datos/enlaces";
+const iconos = { windows: "M0 0h11.4v11.4H0zM12.6 0H24v11.4H12.6zM0 12.6h11.4V24H0zM12.6 12.6H24V24H12.6z", linux: linux.trim() };
+---
+<section class="tramo campo descargar" id="descargar" aria-labelledby="t-descargar">
+  <h2 id="t-descargar" data-final><span>Ahora cuenta</span> <span>la tuya.</span></h2>
+  <ul data-entra data-descargas>
+    {Object.entries(DESCARGAS).map(([k, d]) => (
+      <li data-sistema={k}><a href={d.url}>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={iconos[k as keyof typeof iconos]} /></svg>
+        <span><b>Descargar para {d.nombre}</b>{d.detalle}. {d.peso}</span>
+      </a></li>
+    ))}
+  </ul>
+  <button data-compartir hidden>Enviarme el enlace para abrirlo en la computadora</button>
+  <div class="notas">
+    <p data-nota="windows"><b>En Windows</b> aparecerá el aviso «editor desconocido», porque el instalador todavía no está firmado. Pulsa Más información y luego Ejecutar de todas formas.</p>
+    <p data-nota="linux"><b>En Linux</b>, dale permiso de ejecución al archivo en Propiedades y ábrelo con doble clic. Se añade solo al menú.</p>
+    <p><b>El código es abierto</b>, con licencia MIT. Puedes <a href={REPO}>verlo en GitHub</a> o buscar <a href={`${REPO}/releases`}>otras versiones</a>.</p>
+  </div>
+</section>
+
+<style>
+  .descargar { background: var(--coral); color: var(--tinta); }
+  h2 { font-size: clamp(2.7rem, 7.3vw, 9rem); font-weight: 850; font-stretch: 114%; letter-spacing: -0.035em; line-height: 0.95; }
+  h2 span { display: inline-block; white-space: nowrap; }
+  @media (max-width: 75rem) { h2 { font-size: clamp(2.6rem, 11vw, 8rem); } h2 span { display: block; } }
+  /* La voz se abre: el titulo pasa de susurro a grito mientras se llega a el. */
+  :global(.vivo) h2 { font-weight: calc(250 + var(--k, 1) * 600); font-stretch: calc(64% + var(--k, 1) * 50%); }
+  @media (prefers-reduced-motion: no-preference) {
+    li { transition: translate 0.8s var(--salida), opacity 0.4s; }
+    li + li { --lado: 1; }
+    ul[data-entra="abajo"]:not(:focus-within) li { translate: calc(var(--lado, -1) * 3.5rem) 0; opacity: 0; }
+  }
+  ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: clamp(2.5rem, 6vw, 5rem); }
+  ul a { display: flex; align-items: center; gap: clamp(1rem, 2vw, 2rem); height: 100%; padding: clamp(1.25rem, 2.4vw, 2.25rem); border-radius: 1rem; background: var(--tinta); color: var(--papel); text-decoration: none; transition: background 0.25s, color 0.25s; }
+  ul a:hover { background: var(--papel); color: var(--tinta); }
+  /* La de esta computadora va primero y grande; la otra queda al lado, mas discreta. */
+  ul[data-equipo] { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  ul[data-equipo] li:first-child a { padding-block: clamp(1.75rem, 3.6vw, 3.5rem); }
+  ul[data-equipo] li:first-child b { font-size: clamp(1.6rem, 3.5vw, 3.4rem); }
+  ul[data-equipo] li:first-child svg { width: clamp(2.75rem, 5.6vw, 5rem); }
+  ul[data-equipo] li:last-child a { background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 2px var(--tinta); }
+  ul[data-equipo] li:last-child a:hover { background: var(--tinta); color: var(--papel); }
+  ul[data-equipo] li:last-child b { font-size: clamp(1.15rem, 1.5vw, 1.45rem); }
+  ul[data-equipo] li:last-child svg { width: clamp(1.75rem, 2.6vw, 2.4rem); }
+  svg { flex: none; width: clamp(2.25rem, 4vw, 3.5rem); }
+  ul b { display: block; font: 750 clamp(1.3rem, 2.2vw, 2.1rem)/1.15 Archivo, sans-serif; letter-spacing: -0.02em; margin-bottom: 0.3rem; }
+  button { margin-top: 1rem; min-height: 3.25rem; padding: 0.7rem 1.5rem; border: 2px solid var(--tinta); border-radius: 99rem; font-weight: 700; }
+  .notas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); margin-top: clamp(2.5rem, 5vw, 4rem); font-weight: 500; }
+  :focus-visible { outline-color: var(--tinta); }
+  @media (max-width: 52rem) { ul, ul[data-equipo], .notas { grid-template-columns: 1fr; } }
+</style>

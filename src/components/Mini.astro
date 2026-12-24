@@ -1,0 +1,15 @@
+<aside class="mini" data-mini aria-label="Sonando ahora" inert>
+  <button class="para" data-mini-para aria-label="Parar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg></button>
+  <button class="ir" data-mini-ir><span data-mini-nombre></span><span class="oculto">. Volver a donde suena</span></button>
+  <i data-mini-va></i>
+</aside>
+
+<style>
+  .mini { position: fixed; z-index: 5; left: 50%; bottom: max(1rem, env(safe-area-inset-bottom)); translate: -50% 180%; visibility: hidden; display: flex; align-items: center; gap: 0.9rem; width: min(22rem, calc(100vw - 2rem)); padding: 0.55rem; border-radius: 1rem; overflow: hidden; background: var(--texto); color: var(--fondo); box-shadow: 0 1rem 2.5rem -0.75rem var(--sombra); transition: translate 0.3s ease-in, visibility 0s 0.3s; }
+  .mini[data-visible] { translate: -50% 0; visibility: visible; transition: translate 0.55s var(--salida); }
+  .para { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--coral); color: var(--tinta); display: grid; place-items: center; }
+  .para svg { width: 1.2rem; }
+  .ir { flex: 1; text-align: left; font-weight: 700; min-height: 2.75rem; }
+  i { position: absolute; inset: auto 0 0; height: 4px; background: var(--coral); transform-origin: left; scale: 0 1; }
+  .mini :focus-visible { outline-color: currentColor; outline-offset: -3px; }
+</style>
