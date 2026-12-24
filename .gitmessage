@@ -1,0 +1,13 @@
+# tipo(área): qué hace, en presente y sin punto final (máximo 72 letras)
+#   Ejemplo:  feat(pagina): añade un botón para volver arriba
+
+
+# ¿Por qué hace falta? ¿Qué cambia para quien visita la página? (opcional)
+
+
+# ¿Cierra un issue? Escribe:  Cierra #12
+#
+# Tipos: feat función nueva · fix arreglo · docs documentos · test pruebas
+#        refactor orden interno · perf rapidez · style formato
+#        build construcción · ci automatizaciones · deps bibliotecas · chore otros
+# Áreas: pagina · voces · descargas · legal · accesibilidad · seo

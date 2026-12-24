@@ -1,0 +1,10 @@
+# Los mismos finales de línea en cualquier sistema.
+* text=auto eol=lf
+*.png binary
+*.wav binary
+*.mp4 binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff2 binary
+*.m4a binary
