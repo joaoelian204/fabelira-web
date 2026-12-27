@@ -1,6 +1,6 @@
 # Página de Fabelira
 
-![Tú lo escribes. Fabelira lo cuenta.](public/compartir.png)
+[![Recorrido por la página de Fabelira: una historia sonando, las voces, las emociones y el cambio a modo oscuro](docs/demo.gif)](https://fabelira.pages.dev)
 
 [![Revisión](https://github.com/joaoelian204/fabelira-web/actions/workflows/revision.yml/badge.svg?branch=main)](https://github.com/joaoelian204/fabelira-web/actions/workflows/revision.yml)
 [![Seguridad](https://github.com/joaoelian204/fabelira-web/actions/workflows/seguridad.yml/badge.svg?branch=main)](https://github.com/joaoelian204/fabelira-web/actions/workflows/seguridad.yml)
