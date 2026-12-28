@@ -88,50 +88,53 @@ menu.addEventListener("keydown", (e) => {
 });
 
 // ---- El video solo se descarga y se mueve cuando esta a la vista. Los pasos avanzan con el.
-const video = uno<HTMLVideoElement>("[data-video]");
-const control = uno<HTMLButtonElement>("[data-video-boton]");
-const pasos = todos<HTMLElement>("[data-paso]");
-const cortes = [...pasos.map((p) => Number(p.dataset.paso)), Infinity];
-let parado = quieto.matches;
-function pinta() {
-  const s = video.currentTime;
-  pasos.forEach((p, i) => {
-    const fin = Math.min(cortes[i + 1], video.duration || 22.7);
-    p.toggleAttribute("data-ahora", s >= cortes[i] && s < cortes[i + 1]);
-    p.style.setProperty("--va", String(Math.min(1, Math.max(0, (s - cortes[i]) / (fin - cortes[i])))));
+todos<HTMLVideoElement>("[data-video]").forEach((video) => {
+  const suyo = video.closest("section")!;
+  const control = suyo.querySelector<HTMLButtonElement>("[data-video-boton]")!;
+  const pasos = [...suyo.querySelectorAll<HTMLElement>("[data-paso]")];
+  const cortes = [...pasos.map((p) => Number(p.dataset.paso)), Infinity];
+  let parado = quieto.matches;
+  function pinta() {
+    const s = video.currentTime;
+    pasos.forEach((p, i) => {
+      const fin = Math.min(cortes[i + 1], video.duration || 22.7);
+      p.toggleAttribute("data-ahora", s >= cortes[i] && s < cortes[i + 1]);
+      p.style.setProperty("--va", String(Math.min(1, Math.max(0, (s - cortes[i]) / (fin - cortes[i])))));
+    });
+    if (!video.paused) requestAnimationFrame(pinta);
+  }
+  const marca = (activo: boolean) => {
+    control.toggleAttribute("data-sonando", activo);
+    control.setAttribute("aria-label", activo ? "Pausar el video" : "Reproducir el video");
+    requestAnimationFrame(pinta);
+  };
+  video.addEventListener("play", () => marca(true));
+  video.addEventListener("pause", () => marca(false));
+  video.addEventListener("seeked", pinta);
+  // Los telefonos reciben el mismo video con menos puntos: en su pantalla no se nota y pesa menos.
+  const archivo = () => video.dataset.video || (video.clientWidth * devicePixelRatio <= 1200 ? "fabelira-telefono" : "fabelira");
+  let puesto: Promise<void> | null = null;
+  let seVe = false;
+  const pon = () => (puesto ??= traer(`./video/${archivo()}.mp4`).then((u) => void (video.src = u)));
+  const corre = (desde?: number) =>
+    pon().then(() => {
+      if (desde !== undefined) video.currentTime = desde;
+      if (seVe && !parado) return video.play();
+    }).catch(() => {});
+  control.addEventListener("click", () => {
+    parado = !video.paused;
+    if (parado) video.pause();
+    else void corre();
   });
-  if (!video.paused) requestAnimationFrame(pinta);
-}
-const marca = (activo: boolean) => {
-  control.toggleAttribute("data-sonando", activo);
-  control.setAttribute("aria-label", activo ? "Pausar el video" : "Reproducir el video");
-  requestAnimationFrame(pinta);
-};
-video.addEventListener("play", () => marca(true));
-video.addEventListener("pause", () => marca(false));
-video.addEventListener("seeked", pinta);
-// Los telefonos reciben el mismo video con menos puntos: en su pantalla no se nota y pesa menos.
-let puesto: Promise<void> | null = null;
-let seVe = false;
-const pon = () => (puesto ??= traer(`./video/fabelira${video.clientWidth * devicePixelRatio <= 1200 ? "-telefono" : ""}.mp4`).then((u) => void (video.src = u)));
-const corre = (desde?: number) =>
-  pon().then(() => {
-    if (desde !== undefined) video.currentTime = desde;
-    if (seVe && !parado) return video.play();
-  }).catch(() => {});
-control.addEventListener("click", () => {
-  parado = !video.paused;
-  if (parado) video.pause();
-  else void corre();
+  pasos.forEach((p) =>
+    p.querySelector("button")!.addEventListener("click", () => {
+      parado = false;
+      void corre(Number(p.dataset.paso) + 0.05);
+    }),
+  );
+  new IntersectionObserver(([e]) => {
+    seVe = e.isIntersecting;
+    if (seVe && !parado) void corre();
+    else video.pause();
+  }, { threshold: 0.35 }).observe(video);
 });
-pasos.forEach((p) =>
-  p.querySelector("button")!.addEventListener("click", () => {
-    parado = false;
-    void corre(Number(p.dataset.paso) + 0.05);
-  }),
-);
-new IntersectionObserver(([e]) => {
-  seVe = e.isIntersecting;
-  if (seVe && !parado) void corre();
-  else video.pause();
-}, { threshold: 0.35 }).observe(video);
