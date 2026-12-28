@@ -161,6 +161,19 @@ test("en un teléfono nada mueve ni redibuja la pantalla entera", () =>
     assert.equal(await p.locator('[data-entra="arriba"]').count(), 0);
   }));
 
+for (const colorScheme of ["light", "dark"])
+  for (const width of [320, 1440])
+    test(`la política de privacidad se lee bien: ${colorScheme}, ${width}`, () =>
+      abre({ colorScheme, viewport: { width, height: 900 } }, async (p) => {
+        await p.click('footer a:text-is("Política de privacidad")');
+        await p.waitForURL("**/privacidad.html");
+        assert.ok((await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0, "algo se sale por el lado");
+        const { violations } = await new AxeBuilder({ page: p }).analyze();
+        assert.deepEqual(violations.map((v) => `${v.id}: ${v.nodes[0].target}`), []);
+        await p.click(".marca");
+        await p.waitForSelector("[data-principal]");
+      }));
+
 test("cada enlace interno lleva a algo que existe", () =>
   abre({}, async (p) => {
     const rotos = await p.$$eval('a[href^="#"]', (a) => a.map((x) => x.getAttribute("href")).filter((h) => !document.querySelector(h)));
