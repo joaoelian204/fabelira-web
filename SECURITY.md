@@ -8,7 +8,8 @@ Los fallos de la aplicación se avisan en [el repositorio de Fabelira](https://g
 
 ## Cómo se protege
 
-- La página no tiene cuentas, formularios, cookies ni servicios de terceros. Solo guarda en tu navegador si elegiste el modo claro o el oscuro.
-- El navegador bloquea lo que no venga de la propia página (Content-Security-Policy, en `protecciones.json`).
+- La página no tiene cuentas, formularios ni cookies. Solo guarda en tu navegador si elegiste el modo claro o el oscuro.
+- Lo único de terceros es Cloudflare Web Analytics, que cuenta las visitas sin cookies y sin identificar a nadie. Solo está en la página oficial.
+- El navegador bloquea lo que no venga de la propia página o de ese contador (Content-Security-Policy, en `protecciones.json`).
 - Nada llega a `main` sin pasar las pruebas, el análisis del código (CodeQL) y el de las bibliotecas, que se repiten cada lunes.
 - Las bibliotecas y las automatizaciones están fijadas a una versión exacta.

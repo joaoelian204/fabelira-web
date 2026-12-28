@@ -20,6 +20,8 @@ const titulo = "Fabelira: convierte tu guion en audio con voces en español";
 const resumen = "Programa gratis de texto a voz para Windows y Linux. Crea audios en español con 16 voces, una por personaje, con emociones y subtítulos SRT.";
 // Buscadores y redes piden direcciones completas: SITIO=https://mi-pagina.com npm run build
 const sitio = process.env.SITIO?.replace(/\/$/, "");
+// Cuenta las visitas sin cookies. Solo en la oficial: ni en copias, ni en pruebas, ni en ramas. El dato es público, no es una clave.
+const contador = sitio === "https://fabelira.pages.dev" && process.env.CF_PAGES === "1" && JSON.stringify({ token: "598a2f210c1f482882fa1352fba4116a" });
 const imagen = `${sitio ?? "."}/compartir.png`;
 
 const app = {
@@ -95,6 +97,7 @@ const datos = JSON.stringify({ "@context": "https://schema.org", "@graph": [app,
     <Pie />
     <Subir />
     <Mini />
+    {contador && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={contador}></script>}
     <script>
       import "../guiones/pagina";
     </script>
