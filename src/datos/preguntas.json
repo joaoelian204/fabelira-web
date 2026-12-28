@@ -6,6 +6,7 @@
   ["¿Puedo usar los audios en videos con los que gano dinero?", "Sí, los términos permiten el uso comercial mientras cumplas la ley y las reglas de donde publiques. Algunas plataformas piden avisar cuando una voz se hizo con inteligencia artificial."],
   ["¿Quién puede ver mis guiones?", "El guion solo va a tu propia cuenta de Google. Fabelira no tiene servidores y no registra cómo lo usas. En tu Drive solo ve los archivos que él mismo creó."],
   ["¿Qué pasa si una voz se equivoca?", "Fabelira escucha cada toma y marca las frases dudosas para que las revises. Puedes repetir una sola sin crear todo otra vez."],
-  ["¿Qué voces trae?", "16 voces inventadas en español, creadas con el modelo abierto Qwen3-TTS. Todavía no hay otros idiomas ni se puede cambiar el modelo desde la aplicación, pero el código es abierto y puedes modificarlo."],
+  ["¿Qué voces trae?", "17 voces inventadas, creadas con el modelo abierto Qwen3-TTS. No se puede cambiar el modelo desde la aplicación, pero el código es abierto y puedes modificarlo."],
+  ["¿En qué idiomas puedo escribir mi guion?", "En español, inglés, portugués, francés, italiano, alemán, ruso, chino, japonés y coreano. Fabelira reconoce el idioma de cada frase, así que un mismo guion puede mezclar varios. Si algo está en un idioma que las voces no saben leer, te lo señala en rojo antes de crear el audio."],
   ["¿Cuánto puede durar un audio?", "Fabelira no pone un máximo, pero Colab gratis tiene sus propios límites. Si tu guion es largo, sepáralo en partes con una línea en blanco."]
 ]
