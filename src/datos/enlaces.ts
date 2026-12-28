@@ -4,7 +4,7 @@ export const AUTOR = { nombre: "joaoelian204", github: "https://github.com/joaoe
 const ultima = `${REPO}/releases/latest/download`;
 // Ponlo en true cuando la primera versión con Android ya esté en GitHub: antes, su enlace no existe.
 // Enciende la descarga, el apartado con el video y los requisitos.
-export const HAY_ANDROID: boolean = false;
+export const HAY_ANDROID: boolean = true;
 // «latest» lleva siempre a la version publicada mas reciente: no hay que tocar la pagina en cada version.
 type Descarga = { nombre: string; url: string; detalle: string; peso: string };
 export const DESCARGAS: { windows: Descarga; linux: Descarga; android?: Descarga } = {
