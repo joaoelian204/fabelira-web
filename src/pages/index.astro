@@ -17,9 +17,9 @@ import Mini from "../components/Mini.astro";
 import preguntas from "../datos/preguntas";
 import { AUTOR, DESCARGAS, HAY_ANDROID, REPO } from "../datos/enlaces";
 
-const titulo = "Fabelira: convierte tu guion en audio con voces en español";
+const titulo = "Fabelira: convierte tu guion en audio con voces en 10 idiomas";
 const sistemas = HAY_ANDROID ? "Android, Windows y Linux" : "Windows y Linux";
-const resumen = `Programa gratis de texto a voz para ${sistemas}. Crea audios en español con 16 voces, una por personaje, con emociones y subtítulos SRT.`;
+const resumen = `Programa gratis de texto a voz para ${sistemas}. Crea audios en español, inglés y 8 idiomas más con 17 voces, una por personaje, con emociones y subtítulos SRT.`;
 // Buscadores y redes piden direcciones completas: SITIO=https://mi-pagina.com npm run build
 const sitio = process.env.SITIO?.replace(/\/$/, "");
 // Cuenta las visitas sin cookies. Solo en la oficial: ni en copias, ni en pruebas, ni en ramas. El dato es público, no es una clave.
@@ -39,7 +39,7 @@ const app = {
   downloadUrl: Object.values(DESCARGAS).map((d) => d.url),
   sameAs: REPO,
   author: { "@type": "Person", name: AUTOR.nombre, url: AUTOR.github, ...(AUTOR.linkedin && { sameAs: AUTOR.linkedin }) },
-  featureList: ["16 voces en español", "Una voz para cada personaje", "Emociones: alegría, tristeza, enojo y miedo", "Subtítulos SRT sincronizados", "Repetir una sola frase"],
+  featureList: ["17 voces en 10 idiomas: español, inglés, portugués, francés, italiano, alemán, ruso, chino, japonés y coreano", "Una voz para cada personaje", "Emociones: alegría, tristeza, enojo y miedo", "Subtítulos SRT sincronizados", "Repetir una sola frase"],
   ...(sitio && { url: `${sitio}/`, image: imagen, screenshot: imagen }),
 };
 const faq = { "@type": "FAQPage", mainEntity: preguntas.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) };

@@ -7,7 +7,7 @@
 
 **[Ver la página](https://fabelira.pages.dev)**
 
-Página de presentación de [Fabelira](https://github.com/joaoelian204/fabelira), la aplicación que convierte guiones en audio con voces en español. Está hecha con [Astro](https://astro.build): el resultado es HTML y CSS con un solo guion pequeño, sin marcos de trabajo en el navegador.
+Página de presentación de [Fabelira](https://github.com/joaoelian204/fabelira), la aplicación que convierte guiones en audio con voces en 10 idiomas. Está hecha con [Astro](https://astro.build): el resultado es HTML y CSS con un solo guion pequeño, sin marcos de trabajo en el navegador.
 
 - Detecta el sistema del visitante y destaca su descarga.
 - Modo claro y oscuro, según el sistema o a mano.
