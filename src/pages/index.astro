@@ -51,6 +51,8 @@ const datos = JSON.stringify({ "@context": "https://schema.org", "@graph": [app,
     <title>{titulo}</title>
     <meta name="description" content={resumen} />
     <meta name="robots" content="index, follow, max-image-preview:large" />
+    <!-- Demuestra a Google que la página es de Fabelira. No quitar: sin ella se pierde la verificación. -->
+    <meta name="google-site-verification" content="y8TxKv4qJY6oB9nSmPg2gkofoq2ElHeKmRTHjZQ4IM8" />
     <meta name="theme-color" content="#171b30" />
     {sitio && <link rel="canonical" href={`${sitio}/`} />}
     <meta property="og:type" content="website" />
