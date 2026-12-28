@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, join } from "node:path";
 import { after, before, test } from "node:test";
+import { HAY_ANDROID } from "../src/datos/enlaces.ts";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium, webkit } from "playwright";
 
@@ -13,6 +14,7 @@ const TIPOS = { ".html": "text/html", ".svg": "image/svg+xml", ".png": "image/pn
 const SISTEMAS = {
   windows: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/143.0 Safari/537.36",
   linux: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/143.0 Safari/537.36",
+  iphone: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1",
   telefono: "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 Chrome/143.0 Mobile Safari/537.36",
 };
 let servidor, navegador, URL_LOCAL;
@@ -68,7 +70,8 @@ for (const width of [320, 390, 820, 1440, 2560])
 for (const [sistema, boton, primero] of [
   ["windows", "Descargar para Windows", "windows"],
   ["linux", "Descargar para Linux", "linux"],
-  ["telefono", "Escuchar un ejemplo", null],
+  ["telefono", HAY_ANDROID ? "Descargar para Android" : "Escuchar un ejemplo", HAY_ANDROID ? "android" : null],
+  ["iphone", "Escuchar un ejemplo", null],
 ])
   test(`ofrece lo que sirve en ${sistema}`, () =>
     abre({ userAgent: SISTEMAS[sistema] }, async (p) => {
