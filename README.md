@@ -12,7 +12,7 @@ Página de presentación de [Fabelira](https://github.com/joaoelian204/fabelira)
 - Detecta el sistema del visitante y destaca su descarga.
 - Modo claro y oscuro, según el sistema o a mano.
 - Se adapta a cualquier pantalla y respeta a quien prefiere menos movimiento.
-- Sin cookies, sin registro de visitas y sin servicios de terceros.
+- Sin cookies ni publicidad. Las visitas se cuentan con Cloudflare Web Analytics, sin identificar a nadie, y solo en la página oficial.
 
 ## Publicarla
 
