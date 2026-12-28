@@ -25,7 +25,7 @@ const buscadores = {
       const sitio = process.env.SITIO?.replace(/\/$/, "");
       await writeFile(new URL("robots.txt", dir), `User-agent: *\nAllow: /\n${sitio ? `\nSitemap: ${sitio}/sitemap.xml\n` : ""}`);
       if (sitio)
-        await writeFile(new URL("sitemap.xml", dir), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${sitio}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n</urlset>\n`);
+        await writeFile(new URL("sitemap.xml", dir), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", "/privacidad"].map((r) => `  <url><loc>${sitio}${r}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n`).join("")}</urlset>\n`);
     },
   },
 };
@@ -33,7 +33,7 @@ const buscadores = {
 // Todas las direcciones son relativas: la carpeta dist/ funciona en cualquier servidor, en cualquier subcarpeta
 // y tambien abriendo index.html con doble clic (por eso el codigo va dentro de la pagina).
 export default defineConfig({
-  build: { assetsPrefix: ".", inlineStylesheets: "always" },
+  build: { format: "file", assetsPrefix: ".", inlineStylesheets: "always" },
   devToolbar: { enabled: false },
   integrations: [buscadores, protecciones],
   // El compactador de CSS une propiedades (font, animation) en formas que los navegadores no entienden.

@@ -1,0 +1,81 @@
+---
+import "../styles/base.css";
+import { REPO } from "../datos/enlaces";
+// La que pide Google para que cualquiera pueda entrar con su cuenta. Si cambia lo que hace la aplicación, cambia esto y la fecha.
+const fecha = "28 de diciembre de 2026";
+const sitio = process.env.SITIO?.replace(/\/$/, "");
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Política de privacidad | Fabelira</title>
+    <meta name="description" content="Qué datos usa Fabelira, para qué, dónde se guardan y cómo borrarlos." />
+    {sitio && <link rel="canonical" href={`${sitio}/privacidad`} />}
+    <link rel="icon" href="./icono.svg" type="image/svg+xml" />
+    <script is:inline>
+      (() => {
+        let t;
+        try { t = localStorage.getItem("tema"); } catch {}
+        document.documentElement.dataset.tema = t || (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "oscuro");
+      })();
+    </script>
+  </head>
+  <body>
+    <main>
+      <a class="marca" href="./index.html"><img src="./logo.svg" width="40" height="40" alt="" />Fabelira</a>
+      <h1>Política de privacidad</h1>
+      <p>Vale para Fabelira en Android, Windows y Linux, y para esta página. Última actualización: {fecha}.</p>
+      <p class="clave">Fabelira no tiene servidores. Quien la desarrolla no recibe tus guiones, tus audios, tu correo ni ningún otro dato tuyo.</p>
+
+      <h2>Qué datos de tu cuenta de Google usa</h2>
+      <ul>
+        <li><b>Google Colab.</b> Enciende una máquina en tu cuenta para crear las voces, le envía tu guion y la apaga al terminar o después de unos minutos sin uso.</li>
+        <li><b>Google Drive.</b> Guarda los audios y los subtítulos en tu carpeta Fabelira. Solo puede ver, cambiar y mandar a la papelera los archivos que creó la propia aplicación, no el resto de tu Drive.</li>
+        <li><b>Tu correo.</b> Se muestra en la aplicación para que sepas con qué cuenta entraste.</li>
+        <li><b>Google Cloud, solo en Windows y Linux.</b> Busca el proyecto de tu cuenta que permite guardar en Drive. La versión de Android no pide este permiso.</li>
+      </ul>
+      <p>Tu contraseña la escribes en la página de Google o en tu teléfono. Fabelira nunca la ve.</p>
+
+      <h2>Qué se guarda en tu equipo</h2>
+      <p>El borrador del guion, las voces elegidas, la lista de tus proyectos, el texto del último, tu correo y los ajustes. En Windows y Linux la sesión se guarda en la cartera de contraseñas del sistema. En Android la administra Google en tu teléfono.</p>
+
+      <h2>Con quién se comparten</h2>
+      <p>Con nadie más que Google, que es donde está tu cuenta. Fabelira no vende datos, no muestra publicidad, no registra cómo la usas y no emplea tus datos para entrenar modelos de inteligencia artificial.</p>
+      <p>El uso que hace Fabelira de la información recibida de las API de Google cumple la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de datos del usuario de los servicios de API de Google</a>, incluidos los requisitos de uso limitado.</p>
+
+      <h2>Otras conexiones</h2>
+      <ul>
+        <li>La aplicación pregunta a GitHub si hay una versión nueva y la descarga de ahí si pulsas Actualizar. No envía datos tuyos, aunque GitHub ve tu dirección de internet, como cualquier página.</li>
+        <li>La máquina de Colab baja los modelos de voz de Hugging Face y PyPI. Tu guion no se les envía.</li>
+        <li>Esta página cuenta sus visitas con Cloudflare, sin cookies y sin saber quién eres.</li>
+      </ul>
+
+      <h2>Cómo borrar tus datos</h2>
+      <ul>
+        <li>En Android, el guion, la lista de proyectos y tu correo se borran del teléfono al pulsar «Quitar el permiso y borrar mis datos» en Ajustes, o al desinstalar la aplicación. Cerrar sesión no borra nada. En Windows y Linux, el borrador se quita con Vaciar.</li>
+        <li>Los audios están en tu Drive: puedes eliminarlos cuando quieras.</li>
+        <li>El permiso se retira en <a href="https://myaccount.google.com/connections">tu cuenta de Google</a>.</li>
+      </ul>
+
+      <h2>Cambios y preguntas</h2>
+      <p>Si algo cambia, se publicará aquí con su fecha. El código es abierto, así que puedes <a href={REPO}>comprobar todo esto</a>, y para cualquier duda puedes <a href={`${REPO}/issues/new/choose`}>escribir en GitHub</a>. Lo que escribas ahí es público.</p>
+    </main>
+  </body>
+</html>
+
+<style>
+  main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 6rem; }
+  .marca { display: inline-flex; align-items: center; gap: 0.7rem; min-height: 3rem; font: 600 1.35rem Archivo, sans-serif; font-stretch: 125%; letter-spacing: -0.03em; text-decoration: none; }
+  h1 { font-size: clamp(2.1rem, 7vw, 3.4rem); margin: 2.5rem 0 1rem; }
+  h2 { font-size: 1.45rem; margin: 2.75rem 0 0.75rem; }
+  p, li { color: var(--suave); }
+  p + p, ul + p { margin-top: 0.9rem; }
+  main .clave { margin-top: 1.75rem; font-size: 1.25rem; font-weight: 600; color: var(--texto); }
+  li { padding-left: 1.1rem; position: relative; }
+  li + li { margin-top: 0.7rem; }
+  li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--dorado); }
+  li b { color: var(--texto); }
+  li a, p a { color: var(--texto); }
+</style>
