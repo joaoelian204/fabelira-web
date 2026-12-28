@@ -35,6 +35,13 @@
   "tono": "#ffd479"
  },
  {
+  "id": "emily",
+  "nombre": "Emily",
+  "estilo": "Historias",
+  "detalle": "Cálida, con acento gringo",
+  "tono": "#ffd479"
+ },
+ {
   "id": "renata",
   "nombre": "Renata",
   "estilo": "Historias",
@@ -44,70 +51,70 @@
  {
   "id": "leo",
   "nombre": "Leo",
-  "estilo": "TikTok",
+  "estilo": "Redes",
   "detalle": "Joven y con mucha energía",
   "tono": "#ff9ecb"
  },
  {
   "id": "thiago",
   "nombre": "Thiago",
-  "estilo": "TikTok",
+  "estilo": "Redes",
   "detalle": "Relajado y con humor",
   "tono": "#ff9ecb"
  },
  {
   "id": "mia",
   "nombre": "Mía",
-  "estilo": "TikTok",
+  "estilo": "Redes",
   "detalle": "Juvenil y muy alegre",
   "tono": "#ff9ecb"
  },
  {
   "id": "zoe",
   "nombre": "Zoe",
-  "estilo": "TikTok",
+  "estilo": "Redes",
   "detalle": "Pícara, de chisme",
   "tono": "#ff9ecb"
  },
  {
   "id": "marco",
   "nombre": "Marco",
-  "estilo": "Tutorial",
+  "estilo": "Enseñar",
   "detalle": "Claro y amable",
   "tono": "#8fd3ff"
  },
  {
   "id": "sara",
   "nombre": "Sara",
-  "estilo": "Tutorial",
+  "estilo": "Enseñar",
   "detalle": "Cercana y clara",
   "tono": "#8fd3ff"
  },
  {
   "id": "gael",
   "nombre": "Gael",
-  "estilo": "Emotivo",
+  "estilo": "Drama",
   "detalle": "Cálido y profundo",
   "tono": "#ffb59e"
  },
  {
   "id": "emma",
   "nombre": "Emma",
-  "estilo": "Emotivo",
+  "estilo": "Drama",
   "detalle": "Dulce y conmovedora",
   "tono": "#ffb59e"
  },
  {
   "id": "victor",
   "nombre": "Víctor",
-  "estilo": "Épico",
+  "estilo": "Tráiler",
   "detalle": "Potente, de tráiler",
   "tono": "#a5e39a"
  },
  {
   "id": "kira",
   "nombre": "Kira",
-  "estilo": "Épico",
+  "estilo": "Tráiler",
   "detalle": "Firme e intensa",
   "tono": "#a5e39a"
  }
