@@ -1,15 +1,17 @@
 # Página de Fabelira
 
-[![Recorrido por la página de Fabelira: una historia sonando, las voces, las emociones y el cambio a modo oscuro](docs/demo.gif)](https://fabelira.pages.dev)
+[![Recorrido por la página de Fabelira: una historia sonando, las voces en varios idiomas, la aplicación de computadora, la de Android y las descargas](docs/demo.gif)](https://fabelira.pages.dev)
 
 [![Revisión](https://github.com/joaoelian204/fabelira-web/actions/workflows/revision.yml/badge.svg?branch=main)](https://github.com/joaoelian204/fabelira-web/actions/workflows/revision.yml)
 [![Seguridad](https://github.com/joaoelian204/fabelira-web/actions/workflows/seguridad.yml/badge.svg?branch=main)](https://github.com/joaoelian204/fabelira-web/actions/workflows/seguridad.yml)
 
 **[Ver la página](https://fabelira.pages.dev)**
 
-Página de presentación de [Fabelira](https://github.com/joaoelian204/fabelira), la aplicación que convierte guiones en audio con voces en 10 idiomas. Está hecha con [Astro](https://astro.build): el resultado es HTML y CSS con un solo guion pequeño, sin marcos de trabajo en el navegador.
+Página de presentación de [Fabelira](https://github.com/joaoelian204/fabelira), la aplicación gratis para Windows, Linux y Android que convierte guiones en audio, con una voz para cada personaje y en 10 idiomas. Está hecha con [Astro](https://astro.build): el resultado es HTML y CSS con un solo guion pequeño, sin marcos de trabajo en el navegador.
 
-- Detecta el sistema del visitante y destaca su descarga.
+- Detecta si el visitante usa Windows, Linux o Android y destaca su descarga.
+- Deja escuchar las 17 voces en español, inglés, francés e italiano, y dos de ellas con cada emoción. Los otros seis idiomas se escuchan en la aplicación.
+- Enseña la aplicación de computadora y la de Android en video.
 - Modo claro y oscuro, según el sistema o a mano.
 - Se adapta a cualquier pantalla y respeta a quien prefiere menos movimiento.
 - Sin cookies ni publicidad. Las visitas se cuentan con Cloudflare Web Analytics, sin identificar a nadie, y solo en la página oficial.
@@ -42,6 +44,7 @@ npm run build
 | Colores y letras | `src/styles/base.css` |
 | Enlaces de descarga | `src/datos/enlaces.ts` (van siempre a la última versión publicada) |
 | Tu nombre y tu LinkedIn | `AUTOR`, en `src/datos/enlaces.ts` |
+| Voces e idiomas que se escuchan | `src/datos/voces.json` y `src/datos/idiomas.json`; los audios, en `public/audio/voces/` |
 | Historias de ejemplo | `herramientas/historias.py` las prepara a partir de audios de Fabelira; `herramientas/niveles.py` mide la fuerza de las voces |
 | Audios ligeros | `herramientas/aligera.sh` crea el Opus de cada `.m4a`. Los `.m4a` se quedan para los iPhone antiguos |
 
