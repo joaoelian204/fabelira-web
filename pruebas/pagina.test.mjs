@@ -138,6 +138,15 @@ for (const [width, archivo] of [[390, "fabelira-telefono.mp4"], [1440, "fabelira
       await p.waitForFunction(() => document.querySelector("[data-video]").currentTime > 8.7);
     }));
 
+test("el video de Android se mueve y sus pasos no tocan el otro", { skip: !HAY_ANDROID }, () =>
+  abre({ viewport: { width: 390, height: 800 } }, async (p) => {
+    await p.evaluate(() => document.querySelector('[data-video="android"]').scrollIntoView({ block: "center", behavior: "instant" }));
+    await p.waitForFunction(() => document.querySelector('[data-video="android"]').currentTime > 0.3);
+    await p.click("#android [data-paso] >> nth=2");
+    await p.waitForFunction(() => document.querySelector('[data-video="android"]').currentTime > 15.2);
+    assert.equal(await p.evaluate(() => document.querySelector("#aplicacion [data-video]").currentTime), 0);
+  }));
+
 test("el menú lleva a su sitio y el botón regresa arriba", () =>
   abre({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" }, async (p) => {
     assert.equal(await p.isVisible("[data-subir]"), false);

@@ -1,0 +1,77 @@
+---
+import { getImage } from "astro:assets";
+import Palabras from "./Palabras.astro";
+import captura from "../assets/capturas/android.png";
+import { DESCARGAS } from "../datos/enlaces";
+const cartel = await getImage({ src: captura, format: "avif", width: 540, quality: 60 });
+const android = DESCARGAS.android!;
+---
+<section class="tramo android" id="android" aria-labelledby="t-android">
+  <figure>
+    <div class="telefono">
+      <video data-video="android" muted loop playsinline preload="none" width="540" height="1200" poster={cartel.src.replace(/^\//, "./")} aria-label="En el teléfono: se escribe un guion, se cambia la voz de Carla, se crea el audio y se escucha">
+        <source src="./video/android.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <figcaption>
+      <button data-video-boton aria-label="Reproducir el video">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="ve" d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10-6.8c.6-.4.6-1.2 0-1.6l-10-6.8c-.7-.5-1.6 0-1.6.8Z" /><path class="para" d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg>
+      </button>
+      <span>La aplicación en modo de demostración, con las esperas aceleradas.</span>
+    </figcaption>
+  </figure>
+  <div class="texto">
+    <h2 id="t-android" class="palabras" data-entra><Palabras texto="También cabe en tu bolsillo" /></h2>
+    <p class="entrada">En Android haces lo mismo que en la computadora. Puedes bloquear el teléfono mientras se crean los audios: te avisa cuando están listos.</p>
+    <ol>
+      <li data-paso="0"><h3><button>Escribes o abres tu guion</button></h3></li>
+      <li data-paso="6.6"><h3><button>Escuchas las voces y eliges</button></h3></li>
+      <li data-paso="15.2"><h3><button>Google crea los audios</button></h3></li>
+      <li data-paso="22.9"><h3><button>Los oyes ahí mismo, desde tu Drive</button></h3></li>
+    </ol>
+    <dl>
+      <div><dt>Versión</dt><dd>Android 8 o posterior</dd></div>
+      <div><dt>Descarga</dt><dd>{android.peso}, fuera de Google Play</dd></div>
+      <div><dt>Hace falta</dt><dd>Internet, una cuenta de Google y un teléfono con los servicios de Google. Algunos Huawei no los traen.</dd></div>
+      <div><dt>Actualizaciones</dt><dd>Desde la propia aplicación</dd></div>
+    </dl>
+    <a class="boton" href={android.url}>Descargar para Android</a>
+  </div>
+</section>
+
+<style>
+  .android { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem clamp(2.5rem, 8vw, 8rem); align-items: center; }
+  figure { justify-self: center; width: min(100%, 21rem); }
+  .telefono { padding: 0.55rem; border-radius: 2.6rem; background: #05070d; box-shadow: 0 0 0 1px var(--linea), 0 2.5rem 5rem -1.5rem var(--sombra); }
+  video { width: 100%; height: auto; border-radius: 2.1rem; background: #0b0f16; }
+  figcaption { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; color: var(--suave); font-size: 0.95rem; }
+  figcaption button { flex: none; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--texto); color: var(--fondo); display: grid; place-items: center; }
+  figcaption button:hover { background: var(--ambar); color: var(--tinta); }
+  figcaption svg { width: 1.4rem; }
+  button:not([data-sonando]) .para, button[data-sonando] .ve { display: none; }
+  h2 { font-size: clamp(2.1rem, 4.4vw, 4rem); margin-bottom: 1.5rem; }
+  ol { margin: 2.25rem 0; }
+  li { position: relative; padding: 0.85rem 0; }
+  li::before, li::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--linea); }
+  li::after { background: var(--dorado); scale: var(--va, 0) 1; transform-origin: left; }
+  h3 { font-size: clamp(1.15rem, 1.6vw, 1.5rem); line-height: 1.2; }
+  h3 button { text-align: left; font-family: inherit; font-weight: inherit; font-stretch: inherit; letter-spacing: inherit; line-height: inherit; transition: color 0.3s; }
+  h3 button::after { content: ""; position: absolute; inset: 0; }
+  li[data-ahora] h3, h3 button:hover { color: var(--dorado); }
+  dl { display: grid; gap: 0.6rem; margin-bottom: 2.25rem; }
+  dl div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; }
+  dt { font-weight: 700; }
+  dd { color: var(--suave); }
+  .texto > .boton { justify-self: start; }
+  @media (max-width: 56rem) {
+    /* En el telefono los pasos van justo debajo del video que acompanan */
+    .android { grid-template-columns: 1fr; gap: 1.75rem; }
+    .texto { display: contents; }
+    .texto > * { margin: 0; }
+    figure { width: min(100%, 17rem); order: 1; }
+    ol { order: 2; }
+    dl { order: 3; }
+    .texto > .boton { order: 4; }
+    dl div { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>
