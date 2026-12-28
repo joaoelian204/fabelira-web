@@ -13,11 +13,12 @@ import Legal from "../components/Legal.astro";
 import Pie from "../components/Pie.astro";
 import Subir from "../components/Subir.astro";
 import Mini from "../components/Mini.astro";
-import preguntas from "../datos/preguntas.json";
-import { AUTOR, DESCARGAS, REPO } from "../datos/enlaces";
+import preguntas from "../datos/preguntas";
+import { AUTOR, DESCARGAS, HAY_ANDROID, REPO } from "../datos/enlaces";
 
 const titulo = "Fabelira: convierte tu guion en audio con voces en español";
-const resumen = "Programa gratis de texto a voz para Windows y Linux. Crea audios en español con 16 voces, una por personaje, con emociones y subtítulos SRT.";
+const sistemas = HAY_ANDROID ? "Android, Windows y Linux" : "Windows y Linux";
+const resumen = `Programa gratis de texto a voz para ${sistemas}. Crea audios en español con 16 voces, una por personaje, con emociones y subtítulos SRT.`;
 // Buscadores y redes piden direcciones completas: SITIO=https://mi-pagina.com npm run build
 const sitio = process.env.SITIO?.replace(/\/$/, "");
 // Cuenta las visitas sin cookies. Solo en la oficial: ni en copias, ni en pruebas, ni en ramas. El dato es público, no es una clave.
@@ -29,7 +30,7 @@ const app = {
   name: "Fabelira",
   description: resumen,
   applicationCategory: "MultimediaApplication",
-  operatingSystem: "Windows 10, Windows 11, Linux",
+  operatingSystem: `Windows 10, Windows 11, Linux${HAY_ANDROID ? ", Android 8" : ""}`,
   inLanguage: "es",
   isAccessibleForFree: true,
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },

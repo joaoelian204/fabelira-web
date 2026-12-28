@@ -1,14 +1,14 @@
 ---
 import linux from "../datos/linux.txt?raw";
-import { DESCARGAS, REPO } from "../datos/enlaces";
-const iconos = { windows: "M0 0h11.4v11.4H0zM12.6 0H24v11.4H12.6zM0 12.6h11.4V24H0zM12.6 12.6H24V24H12.6z", linux: linux.trim() };
+import { DESCARGAS, HAY_ANDROID, REPO } from "../datos/enlaces";
+const iconos = { windows: "M0 0h11.4v11.4H0zM12.6 0H24v11.4H12.6zM0 12.6h11.4V24H0zM12.6 12.6H24V24H12.6z", linux: linux.trim(), android: "M8 0h8a2.5 2.5 0 0 1 2.5 2.5v19A2.5 2.5 0 0 1 16 24H8a2.5 2.5 0 0 1-2.5-2.5v-19A2.5 2.5 0 0 1 8 0Zm-.4 3.2v15.6h8.8V3.2Zm3 17.4v1.4h2.8v-1.4Z" };
 ---
 <section class="tramo campo descargar" id="descargar" aria-labelledby="t-descargar">
   <h2 id="t-descargar" data-final><span>Ahora cuenta</span> <span>la tuya.</span></h2>
-  <ul data-entra data-descargas>
+  <ul data-entra data-descargas class:list={{ tres: HAY_ANDROID }}>
     {Object.entries(DESCARGAS).map(([k, d]) => (
       <li data-sistema={k}><a href={d.url}>
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={iconos[k as keyof typeof iconos]} /></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d={iconos[k as keyof typeof iconos]} /></svg>
         <span><b>Descargar para {d.nombre}</b>{d.detalle}. {d.peso}</span>
       </a></li>
     ))}
@@ -17,6 +17,7 @@ const iconos = { windows: "M0 0h11.4v11.4H0zM12.6 0H24v11.4H12.6zM0 12.6h11.4V24
   <div class="notas">
     <p data-nota="windows"><b>En Windows</b> aparecerá el aviso «editor desconocido», porque el instalador todavía no está firmado. Pulsa Más información y luego Ejecutar de todas formas.</p>
     <p data-nota="linux"><b>En Linux</b>, dale permiso de ejecución al archivo en Propiedades y ábrelo con doble clic. Se añade solo al menú.</p>
+    {HAY_ANDROID && <p data-nota="android"><b>En Android</b>, abre el archivo y permite que tu navegador instale aplicaciones. Solo se hace una vez: después Fabelira se actualiza desde dentro.</p>}
     <p><b>El código es abierto</b>, con licencia MIT. Puedes <a href={REPO}>verlo en GitHub</a> o buscar <a href={`${REPO}/releases`}>otras versiones</a>.</p>
   </div>
 </section>
@@ -45,10 +46,17 @@ const iconos = { windows: "M0 0h11.4v11.4H0zM12.6 0H24v11.4H12.6zM0 12.6h11.4V24
   ul[data-equipo] li:last-child a:hover { background: var(--tinta); color: var(--papel); }
   ul[data-equipo] li:last-child b { font-size: clamp(1.15rem, 1.5vw, 1.45rem); }
   ul[data-equipo] li:last-child svg { width: clamp(1.75rem, 2.6vw, 2.4rem); }
+  ul.tres:not([data-equipo]) { grid-template-columns: repeat(3, 1fr); }
+  ul.tres[data-equipo] li:first-child { grid-row: span 2; }
+  ul.tres[data-equipo] li:not(:first-child) a { background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 2px var(--tinta); }
+  ul.tres[data-equipo] li:not(:first-child) a:hover { background: var(--tinta); color: var(--papel); }
+  ul.tres[data-equipo] li:not(:first-child) b { font-size: clamp(1.15rem, 1.5vw, 1.45rem); }
+  ul.tres[data-equipo] li:not(:first-child) svg { width: clamp(1.75rem, 2.6vw, 2.4rem); }
+  .tres ~ .notas { grid-template-columns: repeat(2, 1fr); }
   svg { flex: none; width: clamp(2.25rem, 4vw, 3.5rem); }
   ul b { display: block; font: 750 clamp(1.3rem, 2.2vw, 2.1rem)/1.15 Archivo, sans-serif; letter-spacing: -0.02em; margin-bottom: 0.3rem; }
   button { margin-top: 1rem; min-height: 3.25rem; padding: 0.7rem 1.5rem; border: 2px solid var(--tinta); border-radius: 99rem; font-weight: 700; }
   .notas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); margin-top: clamp(2.5rem, 5vw, 4rem); font-weight: 500; }
   :focus-visible { outline-color: var(--tinta); }
-  @media (max-width: 52rem) { ul, ul[data-equipo], .notas { grid-template-columns: 1fr; } }
+  @media (max-width: 52rem) { ul, ul[data-equipo], ul.tres:not([data-equipo]), .notas, .tres ~ .notas { grid-template-columns: 1fr; } ul.tres[data-equipo] li:first-child { grid-row: auto; } }
 </style>
