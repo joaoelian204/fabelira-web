@@ -14,6 +14,8 @@ jobs:
     name: Página
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    # Ya trae lo que piden los navegadores: bajarlo de Ubuntu en cada revisión a veces tardaba más de 15 minutos
+    container: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
@@ -23,7 +25,7 @@ jobs:
       - run: npm run check
       - run: npm run build
         env: { SITIO: "https://fabelira.pages.dev" }
-      - run: npx playwright install --with-deps --only-shell chromium webkit
+      - run: npx playwright install --only-shell chromium webkit
       - name: Pantallas, modos, descargas, audio y accesibilidad
         run: npm test
 
