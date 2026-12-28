@@ -19,7 +19,6 @@
   --voz-1: #f6f1e7;
   --voz-2: #ff7a5c;
   --voz-3: #ffc56b;
-  --pureza: 100%;
   --margen: clamp(1.25rem, 5vw, 6rem);
   --aire: clamp(5rem, 11vw, 10rem);
   --cabecera: clamp(4rem, 9vh, 5.5rem);
@@ -39,7 +38,6 @@
   --voz-1: #1b1f36;
   --voz-2: #b93a18;
   --voz-3: #8a5200;
-  --pureza: 42%;
   color-scheme: light;
 }
 /* En televisores y pantallas muy anchas crece todo a la vez, no solo los margenes. */

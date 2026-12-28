@@ -1,22 +1,29 @@
 ---
 import Oir from "./Oir.astro";
 import Palabras from "./Palabras.astro";
+import idiomas from "../datos/idiomas.json";
 import voces from "../datos/voces.json";
-// primero los estilos con cuatro voces; los de dos comparten linea
+// primero los estilos con mas voces; los de dos comparten linea
 const cuantas = (e: string) => voces.filter((v) => v.estilo === e).length;
 const estilos = [...new Set(voces.map((v) => v.estilo))].sort((a, b) => cuantas(b) - cuantas(a));
 ---
-<section class="tramo" id="voces" aria-labelledby="t-voces">
+<section class="tramo campo voces" id="voces" data-elenco="es" aria-labelledby="t-voces">
   <div class="cabeza">
-    <h2 id="t-voces" class="palabras" data-entra><Palabras texto="16 voces en español para elegir" /></h2>
-    <p class="entrada">Toca un nombre y escúchalo. Son voces inventadas: ninguna copia a una persona real.</p>
+    <h2 id="t-voces" class="palabras" data-entra><Palabras texto="17 voces que hablan 10 idiomas" /></h2>
+    <p class="entrada">Toca un nombre y escúchalo. Cambia de idioma y la voz sigue siendo la misma. Si las escuchas todas, van cambiando de idioma. Son voces inventadas: ninguna copia a una persona real.</p>
     <Oir clave="voces" texto="Escuchar todas" />
+  </div>
+  <div class="oidos" data-entra>
+    <div class="idiomas" role="group" aria-label="Escuchar las voces en">
+      {idiomas.map(([id, suyo, nombre], i) => <button data-idioma={id} data-nombre={nombre} lang={id} aria-label={`${suyo}, ${nombre}`} aria-pressed={i === 0 ? "true" : "false"}>{suyo}</button>)}
+    </div>
+    <p>También hablan portugués, alemán, ruso, chino, japonés y coreano. <a href="#descargar">Descarga la aplicación</a> para escucharlas.</p>
   </div>
   <div class="elenco">
     {estilos.map((e) => {
       const suyas = voces.filter((v) => v.estilo === e);
       return (
-        <div class:list={["fila", { ancha: suyas.length > 2 }]} data-entra style={`--tono:${suyas[0].tono}`}>
+        <div class:list={["fila", { ancha: suyas.length > 2 }]} data-entra>
           <h3>{e}</h3>
           <ul>
             {suyas.map((v, i) => (
@@ -30,10 +37,24 @@ const estilos = [...new Set(voces.map((v) => v.estilo))].sort((a, b) => cuantas(
 </section>
 
 <style>
+  .voces { --campo: #17513f; --letra: var(--papel); --texto: var(--letra); --suave: color-mix(in srgb, var(--letra) 88%, var(--campo)); --linea: color-mix(in srgb, var(--letra) 32%, transparent); background: var(--campo); color: var(--letra); transition: color 0.35s; }
+  .voces[data-elenco="en"] { --campo: #2456a6; }
+  .voces[data-elenco="fr"] { --campo: #f3a9c4; --letra: var(--tinta); }
+  .voces[data-elenco="it"] { --campo: var(--coral); --letra: var(--tinta); }
+  .voces :global(.mancha) { position: absolute; inset: 0; z-index: -2; }
+  .voces :focus-visible { outline-color: var(--letra); }
   .cabeza { display: grid; gap: 1.5rem; margin-bottom: clamp(2.5rem, 6vw, 5rem); }
   h2 { max-width: 13em; }
-  .elenco { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 4vw, 3.75rem) 1.5rem; }
-  .fila { --color: color-mix(in oklab, var(--tono) var(--pureza), #1b1f36); position: relative; padding-top: 1rem; }
+  .oidos { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .oidos p { flex: 1 1 18rem; max-width: 34rem; color: var(--suave); }
+  .oidos a { color: var(--letra); font-weight: 700; text-underline-offset: 0.2em; }
+  .idiomas { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .idiomas button { width: auto; min-height: 3rem; padding: 0.6rem 1.4rem; border-radius: 99rem; border: 2px solid currentColor; font-weight: 700; transition: background 0.2s, color 0.2s; }
+  .idiomas button[aria-pressed="true"] { background: var(--letra); color: var(--campo); border-color: var(--letra); }
+  .idiomas button:not([aria-pressed="true"]):hover { background: color-mix(in srgb, var(--letra) 16%, transparent); }
+  @media (max-width: 34rem) { .idiomas { gap: 0.35rem; } .idiomas button { padding-inline: 0.85rem; font-size: 0.95rem; } }
+  .elenco { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(2rem, 4vw, 3.75rem) 1.5rem; }
+  .fila { --color: var(--letra); position: relative; padding-top: 1rem; }
   .fila::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: var(--linea); transform-origin: left; }
   @media (prefers-reduced-motion: no-preference) {
     .fila::before { transition: scale 1s var(--salida); }
@@ -58,6 +79,7 @@ const estilos = [...new Set(voces.map((v) => v.estilo))].sort((a, b) => cuantas(
   button:not([aria-pressed="true"]):hover .nombre { font-stretch: 112%; }
   .detalle { color: var(--suave); font-size: 0.95rem; }
   button:hover .nombre, button[aria-pressed="true"] .nombre { color: var(--color); }
-  @media (max-width: 60rem) { .ancha ul { grid-template-columns: 1fr 1fr; } }
+  .fila:not(.ancha) .nombre { font-size: clamp(1.75rem, 2.9vw, 2.6rem); }
+  @media (max-width: 60rem) { .elenco { grid-template-columns: 1fr 1fr; } .ancha ul { grid-template-columns: 1fr 1fr; } .fila:last-child { grid-column: 1 / -1; } }
   @media (max-width: 46rem) { .elenco { grid-template-columns: 1fr; } }
 </style>
