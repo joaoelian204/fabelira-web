@@ -112,6 +112,28 @@ test("la historia suena en el formato ligero y se baja una sola vez", () =>
     assert.equal(await p.evaluate(() => performance.getEntriesByName(new URL("audio/historias/foto.webm", location).href).length), 1);
   }));
 
+test("una voz sigue siendo la misma al cambiar de idioma", () =>
+  abre({}, async (p) => {
+    await p.click('[data-voz="emma"]');
+    await p.waitForFunction(() => performance.getEntriesByType("resource").some((r) => r.name.endsWith("voces/emma-es.webm")));
+    await p.click('[data-idioma="it"]');
+    await p.waitForFunction(() => performance.getEntriesByType("resource").some((r) => r.name.endsWith("voces/emma-it.webm")));
+    assert.equal(await p.getAttribute('[data-voz="emma"]', "aria-pressed"), "true");
+    assert.deepEqual(await p.$$eval('[data-idioma][aria-pressed="true"]', (b) => b.map((x) => x.dataset.idioma)), ["it"]);
+  }));
+
+test("al escuchar todas, cada voz cambia el idioma y el color", () =>
+  abre({ reducedMotion: "reduce" }, async (p) => {
+    const color = () => p.$eval("[data-elenco]", (e) => getComputedStyle(e).backgroundColor);
+    const antes = await color();
+    // cada voz dura un instante: basta con ver que pasa a la siguiente
+    await p.evaluate(() => (HTMLMediaElement.prototype.play = function () { setTimeout(() => this.dispatchEvent(new Event("ended")), 150); return Promise.resolve(); }));
+    await p.click('[data-oir="voces"]');
+    await p.waitForFunction(() => document.querySelector("[data-elenco]").dataset.elenco === "fr");
+    assert.notEqual(await color(), antes);
+    assert.deepEqual(await p.$$eval('[data-idioma][aria-pressed="true"]', (b) => b.length), 1);
+  }));
+
 test("suena también donde no se admite el formato ligero", () =>
   abre({}, async (p) => {
     await p.addInitScript(() => (HTMLMediaElement.prototype.canPlayType = () => ""));
