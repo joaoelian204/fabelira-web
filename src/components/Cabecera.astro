@@ -1,24 +1,24 @@
 ---
 import { REPO } from "../datos/enlaces";
+import { GITHUB } from "../datos/iconos";
 const apartados = [
   { nombre: "Voces", va: "#voces" },
   { nombre: "Cómo funciona", va: "#aplicacion" },
   { nombre: "Preguntas", va: "#preguntas" },
   { nombre: "Términos", va: "#legal" },
-  { nombre: "Código", va: REPO },
   { nombre: "Descargar", va: "#descargar" },
 ];
 ---
 <header id="inicio">
   <nav aria-label="Principal">
       <a class="marca" href="#inicio"><img src="./logo.svg" width="40" height="40" alt="" />Fabelira</a>
-      <ul class="fila">{apartados.map((a) => <li><a href={a.va}>{a.nombre}</a></li>)}</ul>
+      <ul class="fila">{apartados.map((a) => <li><a href={a.va}>{a.nombre}</a></li>)}<li><a class="estrella" href={REPO} target="_blank" rel="noopener" aria-label="Dar estrella en GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={GITHUB} /></svg>Dar estrella</a></li></ul>
       <button class="tema" data-tema-boton aria-label="Cambiar de modo claro a oscuro">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><g class="sol"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" /></g><path class="luna" stroke-linejoin="round" d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2Z" /></svg>
       </button>
       <details class="menu" data-menu>
         <summary aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="uno" d="M4 8.5h16" /><path class="dos" d="M4 15.5h16" /></svg></summary>
-        <ul>{apartados.map((a) => <li><a href={a.va}>{a.nombre}</a></li>)}</ul>
+        <ul>{apartados.map((a) => <li><a href={a.va}>{a.nombre}</a></li>)}<li><a class="estrella" href={REPO} target="_blank" rel="noopener" aria-label="Dar estrella en GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={GITHUB} /></svg>Dar estrella</a></li></ul>
       </details>
     </nav>
 </header>
@@ -37,6 +37,8 @@ const apartados = [
   .fila { margin-left: auto; display: flex; gap: clamp(1rem, 2.2vw, 2.25rem); }
   nav li a { display: block; padding: 0.7rem 0; text-decoration: none; color: var(--suave); font-weight: 600; font-size: 1rem; transition: color 0.2s; }
   nav li a:hover { color: var(--texto); }
+  nav li .estrella { display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
+  .estrella svg { flex: none; width: 1.3rem; }
   .menu { display: none; position: relative; }
   summary { list-style: none; cursor: pointer; width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; }
   summary::-webkit-details-marker { display: none; }
